@@ -68,16 +68,45 @@ El `Dockerfile` no se pudo probar con Docker en la máquina donde se escribió. 
 verificó que `./mvnw package` genera el jar y que el jar arranca solo y responde en
 `/actuator/health`.
 
-## Un resultado a revisar antes de la presentación
+## Desbordes: qué se corrigió y qué queda por decidir
 
-En Indicadores, la ruta dinámica da **más desbordes que la ruta fija** (21 contra 10 en
-30 días). No es un error de cálculo: la ruta fija de referencia visita los 180
-contenedores tres veces por día, así que casi nunca deja desbordar, a costa de recorrer
-145 km por día contra 95 y de que el 96 % de sus visitas sean a contenedores con menos
-de la mitad de la carga.
+La ruta dinámica daba **22 desbordes** contra 0 de la ruta fija, lo que contradecía la
+promesa de mitigar los desbordes. La causa era un error de diseño: el horizonte de
+pronóstico era de 3 horas, más corto que el tiempo que tarda el sistema en detectar,
+despachar y recorrer la ruta. El despacho forzado se disparaba a 3 puntos del desborde,
+menos de una hora de llenado, así que el sistema registraba el desborde en vez de evitarlo.
 
-Conviene decidir cómo se presenta antes de la entrega, porque la pantalla hoy lo muestra
-y contradice la promesa de "mitigar la ocurrencia de desbordes".
+Se extendió el horizonte a 5 horas (`HORAS_DE_PROYECCION` en `comun/Parametros.java`).
+Medido sobre las mismas 8 semanas de historial:
+
+| Horizonte | Desbordes | Km | Ahorro contra la ruta fija |
+| --- | --- | --- | --- |
+| 3 h (antes) | 22 | 5156 | 36,6 % |
+| 4 h | 8 | 5396 | 33,6 % |
+| **5 h (ahora)** | **6** | **5604** | **31,0 %** |
+| 6 h | 6 | 5882 | 27,6 % |
+
+A partir de 5 horas los desbordes no bajan más y solo se suman kilómetros.
+
+### Lo que queda abierto
+
+La ruta fija de referencia sigue dando 0 desbordes, porque vacía los 180 contenedores tres
+veces por día: 135 visitas diarias por sector, de las cuales el 96,6 % son a contenedores
+con menos de la mitad de la carga. Contra un servicio así no se puede ganar en desbordes.
+
+Hacerla realista, limitándola a la misma flota (14 paradas por ronda), tiene un costo que
+conviene conocer antes de intentarlo: recorrería 4722 km en 56 días contra los 5604 de la
+ruta dinámica. Es decir, **EcoRuta pasaría a recorrer un 20 % más** y el indicador de km y
+CO₂ evitados se daría vuelta.
+
+Con una flota fija los dos objetivos del proyecto se contradicen: evitar desbordes exige ir
+más seguido y reducir kilómetros exige ir menos. La forma más sólida de presentarlo es
+mostrar las dos comparaciones en lugar de elegir una:
+
+> Contra un servicio que vacía todos los contenedores tres veces por día, EcoRuta consigue
+> el mismo resultado con un 31 % menos de kilómetros y baja las visitas inútiles del 96,6 %
+> al 11,2 %. Contra una ruta fija operada con la misma flota, EcoRuta evita los desbordes
+> que esa ruta produce, a cambio de más kilómetros.
 
 ## Antes de dar acceso a los docentes
 

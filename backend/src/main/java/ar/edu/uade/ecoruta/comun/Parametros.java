@@ -12,7 +12,12 @@ public final class Parametros {
     public static final int UMBRAL_DESBORDE = 95;
     // Un contenedor está en riesgo si se proyecta que llega a este nivel dentro de HORAS_DE_PROYECCION
     public static final int UMBRAL_RIESGO_PROYECTADO = 95;
-    public static final int HORAS_DE_PROYECCION = 3;
+    // El horizonte tiene que cubrir el tiempo de reacción: detectar, despachar y recorrer la ruta.
+    // Con 3 horas el sistema forzaba la salida a 3 puntos del desborde, menos de una hora de llenado,
+    // y registraba el desborde en lugar de evitarlo. Medido sobre las 8 semanas de historial:
+    // 3 h -> 22 desbordes y 5156 km; 4 h -> 8 y 5396; 5 h -> 6 y 5604; 6 h -> 6 y 5882.
+    // A partir de 5 no bajan más los desbordes y solo se suman kilómetros.
+    public static final int HORAS_DE_PROYECCION = 5;
     // Hasta cuánto hacia adelante se busca la hora en la que un contenedor va a desbordar
     public static final int HORAS_MAX_DE_PRONOSTICO = 48;
 
