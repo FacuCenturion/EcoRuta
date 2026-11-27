@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1360px;
+    background: #ffffff;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    color: #16211c;
+    padding: 28px 32px 32px;
+  }
+  h1 { font-size: 23px; letter-spacing: -0.2px; margin-bottom: 3px; }
+  .sub { font-size: 13.5px; color: #55635c; margin-bottom: 18px; }
+
+  /* ---- leyenda ---- */
+  .leyenda { display: flex; gap: 22px; align-items: center; margin-bottom: 20px;
+             font-size: 12.5px; color: #3b4741; }
+  .llave { display: flex; align-items: center; gap: 7px; }
+  .muestra { width: 26px; height: 13px; border-radius: 3px; }
+  .m-real { background: #e4f3ea; border: 1.5px solid #2f8f5b; }
+  .m-sim  { background: #fdf2dc; border: 1.5px solid #c98a16; }
+  .m-no   { background: #fbecec; border: 1.5px dashed #c0504d; }
+
+  /* ---- bandas ---- */
+  .banda { position: relative; border: 1px solid #d8e0db; border-radius: 10px;
+           padding: 14px 16px 16px; background: #fafbfa; margin-bottom: 0; }
+  .banda + .flecha { margin: 0; }
+  .titulo-banda { font-size: 11px; font-weight: 700; letter-spacing: 1.1px;
+                  text-transform: uppercase; color: #6b7a72; margin-bottom: 11px; }
+
+  .fila { display: flex; gap: 12px; align-items: stretch; }
+  .fila > * { flex: 1; }
+
+  /* ---- cajas ---- */
+  .caja { border-radius: 8px; padding: 10px 12px; border: 1.5px solid; background: #fff; }
+  .caja .nombre { font-size: 14px; font-weight: 700; line-height: 1.25; }
+  .caja .tec { font-size: 11.5px; color: #55635c; margin-top: 3px; line-height: 1.3; }
+  .caja .nota { font-size: 11.5px; margin-top: 6px; line-height: 1.35; }
+  .real { border-color: #2f8f5b; background: #f3fbf6; }
+  .sim  { border-color: #c98a16; background: #fffaf0; }
+  .no   { border-color: #c0504d; background: #fdf4f4; border-style: dashed; }
+  .tag { display: inline-block; font-size: 9.5px; font-weight: 700; letter-spacing: 0.7px;
+         text-transform: uppercase; padding: 2px 6px; border-radius: 4px; margin-bottom: 5px; }
+  .tag-real { background: #2f8f5b; color: #fff; }
+  .tag-sim  { background: #c98a16; color: #fff; }
+  .tag-no   { background: #c0504d; color: #fff; }
+
+  /* ---- flechas ---- */
+  .flecha { display: flex; align-items: center; justify-content: center; gap: 10px;
+            padding: 7px 0; font-size: 11.5px; color: #4a5750; }
+  .flecha .linea { flex: 0 0 auto; font-size: 17px; color: #7f8f87; line-height: 1; }
+  .etiqueta-flecha { background: #eef2f0; border-radius: 20px; padding: 3px 11px;
+                     font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 11px; }
+
+  /* ---- backend ---- */
+  .nucleo { display: flex; gap: 12px; align-items: stretch; }
+  .lateral { flex: 0 0 218px; display: flex; flex-direction: column; gap: 12px; }
+  .centro { flex: 1; }
+  .modulos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .mod { border: 1px solid #b9d9c7; background: #fff; border-radius: 6px;
+         padding: 8px 9px; }
+  .mod b { font-size: 12.5px; display: block; line-height: 1.25; }
+  .mod span { font-size: 11px; color: #55635c; display: block; margin-top: 2px; line-height: 1.3; }
+  .caja-grande { border: 1.5px solid #2f8f5b; background: #f3fbf6; border-radius: 8px;
+                 padding: 11px 12px; height: 100%; }
+  .cab-grande { display: flex; align-items: baseline; gap: 9px; margin-bottom: 9px; }
+  .cab-grande .nombre { font-size: 15px; font-weight: 700; }
+  .cab-grande .tec { font-size: 11.5px; color: #55635c; }
+  .pie { font-size: 11px; color: #55635c; margin-top: 8px; line-height: 1.35; }
+  code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 10.8px;
+         background: #eef2f0; padding: 1px 4px; border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<h1>EcoRuta — Arquitectura del MVP</h1>
+<p class="sub">Estado al 27/11/2026. El color de cada caja indica si está construida, si hoy la cubre un emulador, o si todavía no existe.</p>
+
+<div class="leyenda">
+  <div class="llave"><span class="muestra m-real"></span> Construido y funcionando</div>
+  <div class="llave"><span class="muestra m-sim"></span> Hoy lo cubre un emulador (la interfaz real ya existe)</div>
+  <div class="llave"><span class="muestra m-no"></span> No implementado</div>
+</div>
+
+<!-- ============ ORIGEN DE LOS DATOS ============ -->
+<div class="banda">
+  <div class="titulo-banda">1 · Origen de los datos</div>
+  <div class="fila">
+    <div class="caja sim">
+      <span class="tag tag-sim">Simulado</span>
+      <div class="nombre">Sensores volumétricos IoT</div>
+      <div class="tec">180 contenedores de la Comuna 1</div>
+      <div class="nota">El endpoint de ingesta <code>POST /lecturas</code> ya existe y pide <code>X-Api-Key</code>: el día que haya sensores reales se apaga el emulador y entran por ahí, sin tocar el resto.</div>
+    </div>
+    <div class="caja real">
+      <span class="tag tag-real">Real</span>
+      <div class="nombre">Emulador de sensores y choferes</div>
+      <div class="tec">Dentro del backend · semilla fija 2026</div>
+      <div class="nota">5 minutos simulados cada 4 segundos reales. Genera llenado por barrio y hora, fallas de sensor, personas revolviendo, eventos masivos y reportes vecinales. Se pausa y acelera desde el panel.</div>
+    </div>
+    <div class="caja no">
+      <span class="tag tag-no">No implementado</span>
+      <div class="nombre">Boti (WhatsApp del GCBA)</div>
+      <div class="tec">Reporte vecinal</div>
+      <div class="nota">No hay integración con WhatsApp. Hoy el reporte entra por un formulario del panel que lo guarda con origen <code>Boti</code>, y el emulador genera reportes solo.</div>
+    </div>
+  </div>
+</div>
+
+<div class="flecha">
+  <span class="linea">▼</span>
+  <span class="etiqueta-flecha">POST /api/v1/lecturas · lote de lecturas</span>
+  <span class="linea">▼</span>
+</div>
+
+<!-- ============ BACKEND ============ -->
+<div class="banda">
+  <div class="titulo-banda">2 · Backend y almacenamiento</div>
+  <div class="nucleo">
+    <div class="centro">
+      <div class="caja-grande">
+        <div class="cab-grande">
+          <span class="nombre">Backend EcoRuta</span>
+          <span class="tec">Java 21 · Spring Boot 4.1 · REST <code>/api/v1</code> · Swagger en <code>/api/docs</code></span>
+        </div>
+        <div class="modulos">
+          <div class="mod"><b>Autenticación</b><span>JWT HS256 (8 h), contraseñas con BCrypt, roles director / operador / chofer</span></div>
+          <div class="mod"><b>Ingesta de lecturas</b><span>Guarda cada lectura y actualiza el nivel del contenedor</span></div>
+          <div class="mod"><b>Estado del sensor</b><span>Deduce sin señal, congelado, trabado o irregular solo del nivel informado</span></div>
+          <div class="mod"><b>Patrón de llenado</b><span>Aprende el ritmo de cada contenedor por día y hora con las lecturas de 14 días</span></div>
+          <div class="mod"><b>Priorización</b><span>4 motivos: 80%, riesgo de desborde a 3 h, reporte vecinal, 48 h sin recolectar</span></div>
+          <div class="mod"><b>Pronóstico de desborde</b><span>Proyecta hasta 48 h y devuelve la hora estimada de cruce del 95%</span></div>
+          <div class="mod"><b>Despacho de rutas</b><span>A demanda, por sector: sale con 3 prioritarios o uno al 95%</span></div>
+          <div class="mod"><b>Orden de paradas</b><span>Vecino más cercano sobre distancia Haversine, con tanda de urgentes primero</span></div>
+          <div class="mod"><b>Paradas nuevas en ruta</b><span>Propone al chofer sumar un contenedor que se volvió urgente</span></div>
+          <div class="mod"><b>Incidentes</b><span>Los abre el sistema o el chofer; el operador confirma o descarta; cierre automático</span></div>
+          <div class="mod"><b>Indicadores</b><span>Recalcula el mismo día con rondas fijas 8/14/20 para medir el ahorro</span></div>
+          <div class="mod"><b>Canal de eventos</b><span>SSE <code>GET /eventos</code>: avisa que algo cambió, como máximo 1 por segundo</span></div>
+        </div>
+        <div class="pie">La simulación es una sola y vive en el servidor: si dos personas abren el panel, ven lo mismo. Pausar y acelerar afecta a todos.</div>
+      </div>
+    </div>
+    <div class="lateral">
+      <div class="caja real" style="flex:1">
+        <span class="tag tag-real">Real</span>
+        <div class="nombre">PostgreSQL 17</div>
+        <div class="tec">13 migraciones Flyway</div>
+        <div class="nota">Contenedores, lecturas, rutas y paradas, incidentes, patrón de llenado, resúmenes diarios, zonas, sectores, usuarios y reloj del sistema.</div>
+      </div>
+      <div class="caja real" style="flex:1">
+        <span class="tag tag-real">Real</span>
+        <div class="nombre">OSRM</div>
+        <div class="tec">Servicio externo de ruteo, sin clave</div>
+        <div class="nota"><b>Solo dibuja.</b> Devuelve el recorrido por las calles, los km reales y las indicaciones giro a giro. El orden de las paradas lo decide el backend.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="flecha">
+  <span class="linea">▼</span>
+  <span class="etiqueta-flecha">REST + SSE (token JWT en el encabezado)</span>
+  <span class="linea">▼</span>
+</div>
+
+<!-- ============ CLIENTES ============ -->
+<div class="banda">
+  <div class="titulo-banda">3 · Aplicaciones</div>
+  <div class="fila">
+    <div class="caja real">
+      <span class="tag tag-real">Real</span>
+      <div class="nombre">Panel web del área</div>
+      <div class="tec">React 18 · TypeScript · Vite</div>
+      <div class="nota">7 pantallas: Panel general, Mapa en vivo, Estado de sensores, Rutas y camiones, Incidentes, Reportes vecinales e Indicadores (solo el director). Pide los datos de nuevo cuando el backend avisa que cambió algo.</div>
+    </div>
+    <div class="caja real">
+      <span class="tag tag-real">Real</span>
+      <div class="nombre">App del chofer</div>
+      <div class="tec">PWA instalable en el celular</div>
+      <div class="nota">Empezar turno, aviso de ruta nueva, navegación giro a giro con voz, confirmar el vaciado con 5 segundos para deshacer, reportar "no se pudo" con motivo, nota dictada y foto, y aceptar una parada nueva.</div>
+    </div>
+    <div class="caja real">
+      <span class="tag tag-real">Real</span>
+      <div class="nombre">Mapas del navegador</div>
+      <div class="tec">Google Maps JS API u OpenStreetMap</div>
+      <div class="nota">Solo <b>dibujan</b> el mapa. Sin clave de Google el panel usa OpenStreetMap y no pierde ninguna función. Google Maps no calcula ninguna ruta.</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

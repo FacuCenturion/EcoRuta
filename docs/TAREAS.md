@@ -2,7 +2,7 @@
 
 Estado: [x] hecho, [ ] pendiente.
 
-## Estado del trabajo (19/10/2026)
+## Estado del trabajo (27/11/2026)
 
 El backend del panel está completo y el panel ya puede funcionar con él. Sin la variable `VITE_API_URL` el panel sigue con los datos simulados en el navegador, como se mostró en las Sprints 1 y 2, así `main` no cambia para quien no levante el backend.
 
@@ -14,8 +14,12 @@ El backend del panel está completo y el panel ya puede funcionar con él. Sin l
 | Simulación de sensores con todos los casos (fallas, trabado, eventos, reportes) | Hecho, en `main` |
 | Panel conectado al backend, con avisos en vivo (SSE) en lugar de preguntar cada tantos segundos | Hecho, rama `feature/conectar-panel` |
 | Rutas que siguen las calles (OSRM, sin Google) | Hecho, rama `feature/conectar-panel` |
-| App del chofer (web que se instala en el celular, carpeta `chofer/`) | Versión funcional, rama `feature/app-chofer`; falta el diseño final |
-| Demo publicada y cierre | Sin empezar |
+| App del chofer (web que se instala en el celular, carpeta `chofer/`) | Hecho, rama `feature/app-chofer`, con el diseño del equipo |
+| Demo publicada y cierre | Sin empezar. Ver `docs/entrega-final/` |
+
+> `main` quedó en el 19/10 y no tiene la app del chofer, los avisos en vivo, las rutas por
+> las calles, el pronóstico de desborde, el despacho manual ni el botón Demo. El estado real
+> del proyecto está en `feature/app-chofer`: hay que integrarla antes de la entrega.
 
 Decisiones tomadas:
 

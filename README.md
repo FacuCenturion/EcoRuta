@@ -2,7 +2,7 @@
 
 Sistema web para visualizar el estado de contenedores inteligentes y apoyar la gestión de recolección de residuos en CABA. En lugar de recorridos fijos, el sistema prioriza los contenedores según su nivel de llenado y arma rutas dinámicas para los camiones.
 
-Esta primera etapa es solo la **sección web para el gerente del área**. La app del chofer se desarrolla más adelante.
+El sistema son dos aplicaciones: el **panel web del área** (este proyecto) y la **app del chofer** (carpeta `chofer/`, ver su README).
 
 Proyecto del Seminario de Gestión de Tecnología (UADE, 2C 2026, Equipo 7).
 
@@ -126,7 +126,7 @@ scripts/        generar_limites_zonas.py, arma limites-zonas.json a partir de lo
 - Sin backend, las posiciones de los contenedores, las bases y las calles son de ejemplo, y al recargar la página la simulación vuelve a empezar. Con backend, los contenedores son los reales de la zona 1.
 - Las distancias se calculan en línea recta. Sin backend, las rutas también se dibujan rectas entre paradas; con backend se dibujan por las calles.
 - Sin backend, el login es de prueba (ver arriba): las contraseñas están en el código.
-- No está la app del chofer (etapa posterior) ni la conexión real con Boti. En el simulador los camiones recolectan solos para que el panel tenga movimiento.
+- No está la conexión real con Boti: los reportes vecinales entran por el formulario del panel y se guardan con origen `Boti`. Los camiones que no están tomados por la app del chofer los maneja el simulador, para que el panel tenga movimiento.
 - En "Rutas y camiones" los botones "Reasignar paradas" y "Contactar chofer" están deshabilitados: son del Release 2.
 
 Ver `docs/TAREAS.md` para lo que sigue.
